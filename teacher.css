@@ -47,7 +47,7 @@
 }
     
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family:  'Work Sans', system-ui, sans-serif;
     background: var(--navy);
     color: var(--cream);
     min-height: 100vh;
@@ -110,7 +110,7 @@ a{
 }
 
 .login-brand-name {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 22px;
     font-weight: 600;
 }
@@ -120,11 +120,12 @@ a{
 }
 
 .login-headline {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 52px;
-    font-weight: 700;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
     line-height: 1.1;
     margin-bottom: 18px;
+    margin-top: -18px;
 }
 
 .login-headline em {
@@ -189,7 +190,7 @@ a{
 }
 
 .lr-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 30px;
     font-weight: 600;
     margin-bottom: 4px;
@@ -316,7 +317,7 @@ a{
 }
 
 .tb-name {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 18px;
     font-weight: 700;
 }
@@ -451,7 +452,7 @@ a{
 }
 
 .page-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 34px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -530,7 +531,7 @@ a{
 }
 
 .stat-val {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 36px;
     font-weight: 700;
     line-height: 1;
@@ -593,7 +594,7 @@ a{
 }
 
 .pay-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 20px;
     font-weight: 600;
 }
@@ -744,7 +745,7 @@ a{
 }
 
 .cc-name {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -828,7 +829,7 @@ a{
 }
 
 .det-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 32px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -854,7 +855,7 @@ a{
 }
 
 .dqs-val {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 26px;
     font-weight: 700;
 }
@@ -882,7 +883,7 @@ a{
 }
 
 .card-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 18px;
     font-weight: 600;
 }
@@ -1384,7 +1385,7 @@ tbody td {
 }
 
 .notice-list-hd {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 18px;
     font-weight: 600;
     margin-bottom: 16px;
@@ -1631,33 +1632,26 @@ tbody td {
  
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* ── Climber crayon background — login left panel ── */
+.login-left { overflow: hidden; }
+.login-art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  line-height: 0;
+}
+.login-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* Keep brand/headline/buttons above the artwork */
+.login-left > *:not(.login-art) {
+  position: relative;
+  z-index: 2;
+}

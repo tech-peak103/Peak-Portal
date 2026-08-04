@@ -37,7 +37,7 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Work Sans', system-ui, sans-serif;
   background: var(--navy);
   color: var(--cream);
   min-height: 100vh;
@@ -128,7 +128,7 @@ a {
 }
 
 .tb-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 20px;
   font-weight: 700;
 }
@@ -298,14 +298,15 @@ a {
   border: 1.5px solid rgba(201, 168, 76, .25);
 }
 
-.ll-logo-box img {
-  width: 100%;
-  height: 100%;
+#ll-logo {
+  width: 40%;
+  height: 30%;
+margin-left: -10px;
   object-fit: cover;
 }
 
 .ll-bname {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 20px;
   font-weight: 700;
 }
@@ -313,15 +314,17 @@ a {
 .ll-btag {
   font-size: 11px;
   color: var(--muted);
-  margin-top: 2px;
+  /* margin-top:-19px; */
+  /* margin-left: 40px; */
 }
 
 .ll-headline {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 50px;
-  font-weight: 700;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
   line-height: 1.1;
   margin-bottom: 16px;
+  margin-top: -20px;
 }
 
 .ll-headline em {
@@ -344,7 +347,7 @@ a {
 }
 
 .ll-sv {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--gold);
@@ -387,7 +390,7 @@ a {
 }
 
 .lr-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 30px;
   font-weight: 700;
   margin-bottom: 6px;
@@ -514,7 +517,7 @@ a {
 }
 
 .dash-greet h2 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 34px;
   font-weight: 700;
   margin-bottom: 4px;
@@ -732,7 +735,7 @@ a {
 }
 
 .sn {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 19px;
   font-weight: 600;
   margin-bottom: 3px;
@@ -804,7 +807,7 @@ a {
 .fee-val {
   font-size: 16px;
   font-weight: 700;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
 }
 
 .pay-now-btn {
@@ -954,7 +957,7 @@ a {
   font-size: 15px;
   font-weight: 700;
   color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
 }
 
 .fee-opt-period {
@@ -1036,7 +1039,7 @@ a {
 }
 
 .dh-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 32px;
   font-weight: 700;
 }
@@ -1096,13 +1099,13 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 17px;
   font-weight: 700;
 }
 
 .wv {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 42px;
   font-weight: 700;
   line-height: 1;
@@ -1250,7 +1253,7 @@ a {
 }
 
 .chart-ttl {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 20px;
   font-weight: 600;
 }
@@ -1336,7 +1339,7 @@ a {
 }
 
 .ttl {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 20px;
   font-weight: 600;
 }
@@ -1475,7 +1478,7 @@ tbody td {
 }
 
 .pay-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 36px;
   font-weight: 700;
   line-height: 1.1;
@@ -1511,7 +1514,7 @@ tbody td {
 }
 
 .pab-val {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 40px;
   font-weight: 700;
   color: var(--gold);
@@ -2354,4 +2357,39 @@ tbody td {
   .fee-option-row:hover {
     transform: none;
   }
+}
+
+/* ═══ LOGIN BACKGROUND ART (crayon summit SVG) ═══ */
+/* art is bounded to the left panel so the whole scene shows, like the teacher page */
+.login-left {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.login-bg svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* keep the left-panel text and the form above the artwork */
+.login-left > *:not(.login-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.login-right {
+  position: relative;
+  z-index: 2;
 }

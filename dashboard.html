@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard | Peak Study</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="hdr"><img src="logo.png" class="logo" alt="Peak Potentia logo">
+        <div class="brand">Peak Study <span id="crumb"></span></div>
+        <div class="chips" id="chips"></div>
+        <div class="who"><b id="wn"></b><span id="wm"></span></div><button class="btn soft sm" id="out">Logout</button>
+    </header>
+    <div class="shell">
+        <nav class="rail" id="rail" aria-label="Main">
+            <button data-v="home"><i class="fa-solid fa-house"></i>Home</button>
+            <button data-v="sessions"><i class="fa-solid fa-calendar"></i>Session</button><button
+                data-v="resources"><i class="fa-solid fa-book"></i>Resources</button><button
+                data-v="worksheets"><i class="fa-regular fa-file"></i>Worksheet</button><button data-v="reports"><i>📊</i>Report</button>
+        </nav>
+        <main class="dmain" id="main">
+            <p class="mute">Loading...</p>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="viewer.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

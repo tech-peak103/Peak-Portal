@@ -1,0 +1,414 @@
+/* =====================================================================
+   landing.css — Peak Study index page ko main Peak Potentia website jaisa banata hai
+   Ye file style.css ke BAAD load hoti hai (link order important hai).
+   Sirf <body class="landing"> wale page par asar karti hai.
+   Colours main website wale hi hain (navy / gold / crimson).
+   ===================================================================== */
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+
+body.landing {
+    --navy: #0f2a44;
+    --navy-2: #173a5c;
+    --gold: #e0a82e;
+    --gold-dark: #b8851a;
+    --crimson: #a3142e;
+    --tint: #f3f6fa;
+    --ink: #16222f;
+    --muted: #5b6b7b;
+    --line: #e2e8ef;
+
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+body.landing a { text-decoration: none; }
+
+/* ---------- NAVBAR ---------- */
+.pp-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(.625rem);
+    border-bottom: 1px solid var(--line);
+}
+.pp-nav-in {
+    width: min(73.75rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+    min-height: 4.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.pp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .9rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+.pp-brand img { height: 3.6rem; width: auto; display: block; }
+.pp-brand span { padding-left: .9rem; border-left: 2px solid var(--line); }
+
+/* ---------- BUTTONS (nav + hero) ---------- */
+.pp-btn {
+    display: inline-block;
+    padding: .8rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 99px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+.pp-btn:hover { transform: translateY(-2px); }
+.pp-btn-gold { background: var(--gold); color: var(--navy); }
+.pp-btn-gold:hover { background: #f0b93d; }
+.pp-btn-sm { padding: .55rem 1.4rem; }
+
+/* ---------- HERO ---------- */
+.pp-hero {
+    text-align: center;
+    color: #fff;
+    padding: clamp(3rem, 8vw, 5.5rem) 1.25rem clamp(6rem, 11vw, 8rem);
+    background: linear-gradient(135deg, var(--navy), #1b4468);
+}
+.pp-hero-logo {
+    display: inline-block;
+    margin-bottom: 1.4rem;
+    padding: .7rem 1.1rem;
+    background: #fff;
+    border-radius: 1.2rem;
+    box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .25);
+}
+.pp-hero-logo img { height: 4.5rem; width: auto; display: block; }
+.pp-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.1rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #fff;
+}
+.pp-hero h1 span { color: var(--gold); }
+.pp-hero p {
+    max-width: 42.5rem;
+    margin: 0 auto 2rem;
+    color: #e3ebf3;
+}
+
+/* ---------- PAGE WIDTH ---------- */
+body.landing .wrap {
+    width: min(73.75rem, calc(100% - 2.5rem));
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ---------- COURSE CARDS (register.js se bante hain) ---------- */
+body.landing .courses {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.2rem;
+    margin: -4.5rem 0 0;
+}
+body.landing .courses > * {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+    padding: 1.6rem;
+    box-shadow: 0 1rem 2rem rgba(15, 42, 68, .08);
+    transition: transform .25s, box-shadow .25s;
+}
+body.landing .courses > *:nth-child(4n) { border-top-color: var(--crimson); }
+body.landing .courses > *:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 42, 68, .14);
+}
+body.landing .courses i {
+    display: block;
+    margin-bottom: .9rem;
+    font-size: 1.8rem;
+    color: var(--navy);
+}
+body.landing .courses h2,
+body.landing .courses h3,
+body.landing .courses h4,
+body.landing .courses b {
+    margin: 0 0 .3rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+body.landing .courses p,
+body.landing .courses span { color: var(--muted); }
+
+/* ---------- REGISTRATION SECTION ---------- */
+body.landing .sec { padding: clamp(3.5rem, 8vw, 5rem) 0; }
+body.landing .sec > h2 {
+    margin: 0 0 .8rem;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--navy);
+}
+body.landing .sec > h2::after {
+    content: "";
+    display: block;
+    width: 2.75rem;
+    height: 4px;
+    margin: .8rem auto 0;
+    background: var(--crimson);
+    border-radius: 2px;
+}
+body.landing .mute { color: var(--muted); }
+body.landing .sec > .mute {
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+body.landing .fcard {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--crimson);
+    border-radius: 1.125rem;
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 42, 68, .08);
+}
+body.landing label {
+    display: block;
+    margin: 1rem 0 .35rem;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+body.landing input,
+body.landing select,
+body.landing textarea {
+    width: 100%;
+    padding: .75rem .95rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    color: var(--ink);
+    font: inherit;
+}
+body.landing input:focus,
+body.landing select:focus,
+body.landing textarea:focus {
+    outline: 3px solid rgba(224, 168, 46, .35);
+    border-color: var(--gold);
+}
+body.landing .row2 { display: flex; gap: .7rem; align-items: center; }
+body.landing .row2 select { flex: 1; width: auto; }
+
+/* form wale buttons (.btn) */
+body.landing .btn {
+    display: inline-block;
+    padding: .8rem 1.5rem;
+    background: var(--gold);
+    border: 2px solid transparent;
+    border-radius: 99px;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, background .2s, color .2s;
+}
+body.landing .btn:hover { background: #f0b93d; transform: translateY(-2px); }
+body.landing .btn.soft { background: #fff; border-color: var(--navy); color: var(--navy); }
+body.landing .btn.soft:hover { background: var(--navy); color: #fff; }
+body.landing .btn.full { display: block; width: 100%; }
+
+body.landing .err { margin: .6rem 0 0; font-weight: 600; color: var(--crimson); }
+body.landing .cred {
+    margin: 1rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--tint);
+    border-left: 4px solid var(--gold);
+    border-radius: .75rem;
+    line-height: 1.9;
+}
+
+/* ---------- FOOTER ---------- */
+body.landing .foot {
+    margin-top: 2rem;
+    padding: 1.6rem 1rem;
+    background: #0a1d30;
+    color: #b9c8d8;
+    text-align: center;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 640px) {
+    .pp-brand img { height: 3rem; }
+    .pp-brand { font-size: 1rem; gap: .6rem; }
+    .pp-brand span { padding-left: .6rem; }
+    .pp-hero-logo img { height: 3.6rem; }
+    body.landing .row2 { flex-direction: column; align-items: stretch; }
+    body.landing .courses { margin-top: -3.5rem; }
+}
+
+/* =====================================================================
+   FORM — chauda 2-column layout, chhota aur aasaan
+   ===================================================================== */
+body.landing .fcard { max-width: 56rem; padding: clamp(1.2rem, 3vw, 2rem); }
+
+.pp-step {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 1.6rem 0 .9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+.pp-step:first-child { margin-top: 0; }
+.pp-step b {
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--gold);
+    border-radius: 50%;
+    font-size: .95rem;
+    color: var(--navy);
+}
+
+.pp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem 1.2rem;
+}
+.pp-grid .full-w { grid-column: 1 / -1; }
+
+body.landing .fld label { margin: 0 0 .3rem; font-size: .9rem; }
+body.landing .req { color: var(--crimson); }
+body.landing input,
+body.landing select,
+body.landing textarea { padding: .6rem .85rem; }
+body.landing textarea { resize: vertical; }
+
+body.landing .pp-hint { margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
+body.landing #picked { margin-top: .8rem; }
+body.landing #picked:empty { display: none; }
+body.landing #sub { margin-top: 1.2rem; }
+
+@media (max-width: 640px) {
+    .pp-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   register.js ke elements: course cards (.cc) + chune hue courses (.pc)
+   ===================================================================== */
+body.landing .courses .cc { display: block; color: inherit; cursor: pointer; }
+body.landing .courses .cc > span {
+    display: block;
+    margin-bottom: .9rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--navy);
+}
+body.landing .courses .cc i { display: inline-block; margin: 0; font-size: inherit; color: inherit; }
+body.landing .courses .cc h3 { margin: 0 0 .3rem; }
+body.landing .courses .cc p { margin: 0; font-size: .95rem; color: var(--muted); }
+
+/* checkbox ko form-input wali full width/padding se bachana */
+body.landing input[type="checkbox"] {
+    flex: none;
+    width: auto;
+    padding: 0;
+    accent-color: var(--gold-dark);
+}
+
+/* chuna hua course ka box */
+body.landing .pc {
+    margin-top: 1rem;
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: .9rem;
+}
+body.landing .pch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+body.landing .pch b { font-size: 1.05rem; color: var(--navy); }
+body.landing .lnk {
+    padding: .2rem .1rem;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--crimson);
+    text-decoration: underline;
+    cursor: pointer;
+}
+body.landing .pc > label { margin: .8rem 0 .3rem; font-size: .9rem; }
+
+/* subjects: chhote tick-chips */
+body.landing .subs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: .5rem;
+}
+body.landing .chk {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    padding: .55rem .8rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+body.landing .chk:hover { border-color: var(--gold); }
+body.landing .chk:has(input:checked) { background: #fbf0d3; border-color: var(--gold); }
+
+/* ===== v2: bada nav logo, chhote cards ===== */
+html { scroll-padding-top: 7rem; }
+.pp-nav-in { min-height: 5.8rem; }
+.pp-brand { font-size: 1.7rem; gap: 1.1rem; }
+.pp-brand img { height: 4.8rem; }
+.pp-brand span { padding-left: 1.1rem; }
+.pp-hero p:first-of-type { margin-bottom: .8rem; }
+
+body.landing .courses {
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 1rem;
+    margin-top: -4rem;
+}
+body.landing .courses > * { padding: 1.1rem 1.2rem; border-radius: 1rem; }
+body.landing .courses .cc > span { margin-bottom: .6rem; font-size: 1.4rem; }
+body.landing .courses .cc h3 { font-size: 1rem; }
+body.landing .courses .cc p { font-size: .85rem; line-height: 1.45; }
+
+@media (max-width: 640px) {
+    .pp-nav-in { min-height: 4.8rem; }
+    .pp-brand { font-size: 1.2rem; gap: .7rem; }
+    .pp-brand img { height: 3.6rem; }
+    .pp-brand span { padding-left: .7rem; }
+    body.landing .courses { grid-template-columns: repeat(2, 1fr); margin-top: -3rem; }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin | Peak Study</title>
+    <link rel="icon" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hdr"><img src="logo.svg" class="logo" alt="Peak logo">
+        <div class="brand">Peak Study <span>/ Admin</span></div>
+        <div class="chips"></div><button class="btn soft sm" id="out">Logout</button>
+    </header>
+    <main class="dmain" style="max-width:1100px;margin:auto">
+        <div class="tabs" id="tabs"></div>
+        <div id="main">
+            <p class="mute">Loading...</p>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

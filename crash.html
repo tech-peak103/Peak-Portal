@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash Course | Peak Potentia</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="crash.css">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="in">
+      <a class="brand" href="crash.html"><img src="logo.jpeg" alt="Peak Potentia"><span>Crash Course</span></a>
+      <button class="btn sm" id="loginBtn" type="button">Login</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== 1) REGISTRATION ===== -->
+    <section id="vReg">
+      <div class="hero">
+        <h1>Board exam crash course</h1>
+        <p>Pick your subjects and topics, pay once, and get your login by email.</p>
+      </div>
+      <div class="card">
+        <h2>1. Student details</h2>
+        <div class="grid">
+          <div class="fld"><label for="first_name">First name</label><input id="first_name" autocomplete="given-name">
+          </div>
+          <div class="fld"><label for="last_name">Last name</label><input id="last_name" autocomplete="family-name">
+          </div>
+          <div class="fld"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"
+              placeholder="+91 98765 43210"></div>
+          <div class="fld"><label for="email">Email</label><input id="email" type="email" autocomplete="email"
+              placeholder="name@example.com"></div>
+          <div class="fld"><label for="grade">Grade</label>
+            <select id="grade">
+              <option value="">Select</option>
+              <option>10</option>
+              <option>12</option>
+            </select>
+          </div>
+          <div class="fld"><label for="board">Board</label>
+            <select id="board">
+              <option value="">Select</option>
+              <option>CBSE</option>
+              <option>ICSE</option>
+              <option>ISC</option>
+              <option>IB</option>
+              <option>IGCSE</option>
+              <option>State board</option>
+            </select>
+          </div>
+          <div class="fld full"><label for="exam">Exam</label>
+            <select id="exam">
+              <option value="">Select</option>
+              <option>10th boards</option>
+              <option>12th boards</option>
+            </select>
+          </div>
+        </div>
+
+        <h2>2. Choose subjects</h2>
+        <div id="subjChips" class="chips">Loading subjects...</div>
+
+        <div id="topicBox"></div>
+
+        <div class="sum" id="sum" hidden>
+          <h2>Your plan</h2>
+          <div id="sumLines"></div>
+          <div class="total"><span>Total</span><b id="sumTotal">₹0</b></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn full" id="pay" type="button">Pay with Razorpay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2) LOGIN ===== -->
+    <section id="vLogin" hidden>
+      <div class="card narrow">
+        <h2>Student / teacher login</h2>
+        <div class="fld"><label for="lu">Username</label><input id="lu" autocomplete="username"></div>
+        <div class="fld"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+        </div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn full" id="lgo" type="button">Log in</button>
+      </div>
+    </section>
+
+    <!-- ===== 3) PAYMENT DONE ===== -->
+    <section id="vDone" hidden>
+      <div class="card narrow">
+        <h2>Payment successful</h2>
+        <p>Save these login details.</p>
+        <div class="cred">Username: <b id="du"></b><br>Password: <b id="dp"></b></div>
+        <p class="mute" id="dmail"></p>
+        <button class="btn full" id="doneLogin" type="button">Go to login</button>
+      </div>
+    </section>
+
+    <!-- ===== 4) STUDENT DASHBOARD ===== -->
+    <section id="vStudent" hidden>
+      <div class="app">
+        <aside class="side">
+          <div class="me">
+            <div class="av" id="sAv"></div><b id="sName"></b><small id="sMeta"></small>
+          </div>
+          <nav id="sNav"><button type="button" data-v="subjects" class="on">My subjects</button><button type="button"
+              data-v="calendar">Class calendar</button></nav>
+        </aside>
+        <div class="main" id="sMain"></div>
+      </div>
+    </section>
+
+    <!-- ===== 5) TEACHER DASHBOARD ===== -->
+    <section id="vTeacher" hidden>
+      <div class="app">
+        <aside class="side">
+          <div class="me">
+            <div class="av">T</div><b id="tName"></b><small>Teacher</small>
+          </div>
+          <nav id="tNav"><button type="button" data-v="students" class="on">Students</button><button type="button"
+              data-v="schedule">Schedule classes</button></nav>
+        </aside>
+        <div class="main" id="tMain"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="crash.js"></script>
+</body>
+
+</html>

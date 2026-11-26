@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login | Peak Study</title>
+    <link rel="icon" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="center">
+        <div class="lbox">
+            <div class="top"><img src="logo.svg" alt="Peak logo">
+                <h1 style="font-size:26px;margin-top:8px">Peak Study</h1>
+                <p class="mute">Student, Teacher and Admin login</p>
+            </div>
+            <form class="card" id="lf"><label for="u" style="margin-top:0">Username</label><input id="u"
+                    autocomplete="username" required><label for="p">Password</label><input id="p" type="password"
+                    autocomplete="current-password" required>
+                <p class="err" id="err" role="alert"></p><button class="btn full" id="b">Log in</button>
+                <p class="mute" style="font-size:12px;margin-top:14px;text-align:center">New student? <a
+                        href="index.html#register">Register here</a></p>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>

@@ -8,14 +8,16 @@
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="crash.css">
   <link rel="stylesheet" href="dash.css">
-
 </head>
 
 <body>
   <header class="nav">
     <div class="in">
       <a class="brand" href="crash.html"><img src="logo.jpeg" alt="Peak Potentia"><span>Crash Course</span></a>
-      <button class="btn sm" id="loginBtn" type="button">Login</button>
+      <div class="nav-act">
+        <button class="btn sm soft" id="contactBtn" type="button">Contact</button>
+        <button class="btn sm" id="loginBtn" type="button">Login</button>
+      </div>
     </div>
   </header>
 
@@ -26,6 +28,7 @@
       <div class="hero">
         <h1>Board exam crash course</h1>
         <p>Pick your subjects and topics, pay once, and get your login by email.</p>
+        <p class="hero-help">Have a question? Call or email us. <button type="button" class="hero-link" data-contact>Contact us</button></p>
       </div>
       <div class="card">
         <h2>1. Student details</h2>
@@ -56,11 +59,18 @@
               <option>State board</option>
             </select>
           </div>
-          <div class="fld full"><label for="exam">Exam</label>
+          <div class="fld"><label for="exam">Exam</label>
             <select id="exam">
               <option value="">Select</option>
               <option>10th boards</option>
               <option>12th boards</option>
+            </select>
+          </div>
+          <div class="fld"><label for="mode">Class mode</label>
+            <select id="mode">
+              <option value="">Select</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline (in person)</option>
             </select>
           </div>
         </div>
@@ -75,7 +85,9 @@
           <div id="sumLines"></div>
           <div class="total"><span>Total</span><b id="sumTotal">₹0</b></div>
           <p class="err" id="err" role="alert"></p>
+          <p class="mute paym">Choose how you want to pay</p>
           <button class="btn full" id="pay" type="button">Pay with Razorpay</button>
+          <button class="btn full soft" id="cashPay" type="button">Pay by cash</button>
         </div>
       </div>
     </section>
@@ -104,34 +116,46 @@
     </section>
 
     <!-- ===== 4) STUDENT DASHBOARD ===== -->
-    <section id="vStudent" hidden>
-      <div class="app">
-        <aside class="side">
-          <div class="me">
-            <div class="av" id="sAv"></div><b id="sName"></b><small id="sMeta"></small>
-          </div>
-          <nav id="sNav"><button type="button" data-v="subjects" class="on">My subjects</button><button type="button"
-              data-v="calendar">Class calendar</button></nav>
-        </aside>
-        <div class="main" id="sMain"></div>
-      </div>
-    </section>
+    <section id="vStudent" hidden></section>
 
     <!-- ===== 5) TEACHER DASHBOARD ===== -->
-    <section id="vTeacher" hidden>
-      <div class="app">
-        <aside class="side">
-          <div class="me">
-            <div class="av">T</div><b id="tName"></b><small>Teacher</small>
-          </div>
-          <nav id="tNav"><button type="button" data-v="students" class="on">Students</button><button type="button"
-              data-v="schedule">Schedule classes</button></nav>
-        </aside>
-        <div class="main" id="tMain"></div>
-      </div>
-    </section>
+    <section id="vTeacher" hidden></section>
 
   </main>
+
+  <!-- ===== CASH PAYMENT MODAL ===== -->
+  <div class="modal" id="cashModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmT">
+    <div class="modal-box">
+      <h2 id="cmT">Cash payment request received</h2>
+      <div id="cmWait">
+        <p>Please pay <b id="cmAmt"></b> in cash at the Peak Potentia centre.</p>
+        <p>Once your payment is confirmed, your username and password will appear in this window, and you can use them to access your dashboard.</p>
+        <p class="mute"><span class="spin" aria-hidden="true"></span> Waiting for payment confirmation. You can keep this window open.</p>
+      </div>
+      <div id="cmOk" hidden>
+        <p><b>Payment confirmed.</b> Save these login details.</p>
+        <div class="cred">Username: <b id="cmU"></b><br>Password: <b id="cmP"></b></div>
+        <p class="mute" id="cmMail"></p>
+        <button class="btn full" id="cmGo" type="button">Go to login</button>
+      </div>
+      <button class="btn full soft" id="cmClose" type="button" style="margin-top:.8rem">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT FOOTER ===== -->
+  <footer class="foot" id="contact">
+    <div class="foot-in">
+      <div>
+        <h2>Need help? Contact us</h2>
+        <p>For any query about the crash course, payment or your login, please reach out to us.</p>
+      </div>
+      <div class="foot-links">
+        <a href="tel:+919818184460"><span>Phone</span><b>+91 98181 84460</b></a>
+        <a href="mailto:info@peakpotentia.com"><span>Email</span><b>info@peakpotentia.com</b></a>
+      </div>
+    </div>
+    <p class="foot-copy">© Peak Potentia</p>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>

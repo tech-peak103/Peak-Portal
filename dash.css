@@ -134,3 +134,43 @@
 .d-pill:hover { border-color: var(--navy); }
 .d-pill.on.p { background: #1d6b45; border-color: #1d6b45; color: #fff; }
 .d-pill.on.a { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+/* ---------- nav buttons, hero help, contact footer ---------- */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.wrap { flex: 1 0 auto; width: min(64rem, calc(100% - 2rem)); }
+.nav-act { display: flex; align-items: center; gap: .6rem; }
+.hero-help { margin-top: .9rem !important; color: #e3ebf3; font-size: .95rem; }
+.hero-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--gold); text-decoration: underline; cursor: pointer; }
+.hero-link:hover { color: #f0b93d; }
+.d-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+.foot { flex: none; margin-top: 2rem; padding: 2.2rem 1rem 1.2rem; background: var(--navy); color: #fff; border-top: 5px solid var(--gold); scroll-margin-top: 4rem; }
+.foot-in { width: min(64rem, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+.foot h2 { color: #fff; margin: 0 0 .4rem; }
+.foot p { color: #cfdbe8; margin: 0; max-width: 28rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.foot-links a { display: block; min-width: 14rem; padding: 1rem 1.3rem; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 1rem; color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
+.foot-links a:hover { background: rgba(255, 255, 255, .16); transform: translateY(-2px); }
+.foot-links span { display: block; font-size: .8rem; color: var(--gold); font-weight: 700; }
+.foot-links b { font-size: 1.1rem; }
+.foot-copy { width: min(64rem, 100%); margin: 1.6rem auto 0 !important; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem; }
+@media (max-width: 640px) { .nav .btn.sm { padding: .45rem .9rem; } .brand span { display: none; } }
+
+/* ---------- bada logo ---------- */
+.nav .in { min-height: 6rem; }
+.brand img { height: 4.8rem; }
+.d-side, .d-list { top: 7rem; }
+@media (max-width: 640px) {
+  .nav .in { min-height: 4.8rem; }
+  .brand img { height: 3.6rem; }
+}
+
+/* ---------- payment choice + cash modal ---------- */
+.sum .paym { color: #cfdbe8; margin: .8rem 0 .5rem; }
+.sum .btn + .btn { margin-top: .7rem; }
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba(15, 42, 68, .6); }
+.modal[hidden] { display: none; }
+.modal-box { width: min(30rem, 100%); max-height: 90vh; overflow: auto; padding: 1.6rem; background: #fff; border-top: 5px solid var(--gold); border-radius: 1.1rem; box-shadow: 0 2rem 4rem rgba(0, 0, 0, .3); }
+.modal-box h2 { margin-top: 0; }
+.spin { display: inline-block; width: .9rem; height: .9rem; vertical-align: -.1rem; border: 2px solid var(--line); border-top-color: var(--gold-dark); border-radius: 50%; animation: sp 1s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

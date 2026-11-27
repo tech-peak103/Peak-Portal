@@ -22,8 +22,11 @@ const inr = n => '₹' + n.toLocaleString('en-IN');
 const VIEWS = ['vReg', 'vLogin', 'vDone', 'vStudent', 'vTeacher'];
 const show = id => {
   VIEWS.forEach(v => $('#' + v).hidden = v !== id);
+  $('#boot')?.remove();
   scrollTo(0, 0);
 };
+VIEWS.forEach(v => $('#' + v).hidden = true);
+$('main.wrap').insertAdjacentHTML('beforeend', '<p class="mute" id="boot" style="text-align:center;padding:3rem 0">Loading...</p>');
 const fnErr = async (error, data, fallback) => {
   if (data?.error) return data.error;
   try {
@@ -147,23 +150,43 @@ $('#topicBox').addEventListener('change', e => {
   renderTopics();
 });
 
+/* form validate + picks (online aur cash dono ke liye) */
+function collectForm(err) {
+  const fail = m => {
+    err(m);
+    return null;
+  };
+  const f = {};
+  ['first_name', 'last_name', 'phone', 'email', 'grade', 'board', 'exam', 'mode'].forEach(k => f[k] = $('#' + k).value.trim());
+  f.phone = f.phone.replace(/[\s-]/g, '');
+  if (!f.first_name || !f.last_name) return fail('Enter the first and last name.');
+  if (!/^\+?\d{8,15}$/.test(f.phone)) return fail('Enter a valid phone number.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return fail('Enter a valid email.');
+  if (!f.grade || !f.board || !f.exam) return fail('Select grade, board and exam.');
+  if (!f.mode) return fail('Select whether you will attend online or offline.');
+  const picks = Object.entries(sel).map(([s, set]) => ({
+    subject_id: s,
+    topic_ids: [...set]
+  }));
+  if (!picks.length || picks.some(p => !p.topic_ids.length)) return fail('Select at least one topic in every chosen subject.');
+
+  return {
+    f,
+    picks
+  };
+}
+
 $('#pay').onclick = async () => {
   const err = m => {
     $('#err').textContent = m;
   };
   err('');
-  const f = {};
-  ['first_name', 'last_name', 'phone', 'email', 'grade', 'board', 'exam'].forEach(k => f[k] = $('#' + k).value.trim());
-  f.phone = f.phone.replace(/[\s-]/g, '');
-  if (!f.first_name || !f.last_name) return err('Enter the first and last name.');
-  if (!/^\+?\d{8,15}$/.test(f.phone)) return err('Enter a valid phone number.');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return err('Enter a valid email.');
-  if (!f.grade || !f.board || !f.exam) return err('Select grade, board and exam.');
-  const picks = Object.entries(sel).map(([s, set]) => ({
-    subject_id: s,
-    topic_ids: [...set]
-  }));
-  if (!picks.length || picks.some(p => !p.topic_ids.length)) return err('Select at least one topic in every chosen subject.');
+  const c = collectForm(err);
+  if (!c) return;
+  const {
+    f,
+    picks
+  } = c;
 
   $('#pay').disabled = true;
   const {
@@ -230,9 +253,92 @@ $('#pay').onclick = async () => {
   rz.open();
 };
 
+
+/* ============================ CASH PAYMENT ============================ */
+// Backend jab tak paid:true na bheje, username/password kabhi nahi dikhte.
+let cashTimer = null;
+const cashTotal = () => SUBJ.filter(s => sel[s.id]).reduce((a, s) => a + (sel[s.id].size ? priceFor(s.topics.length, sel[s.id].size) : 0), 0);
+function cashOpen(id, amt) {
+  localStorage.setItem('ccCash', JSON.stringify({
+    id,
+    amt
+  }));
+  $('#cmAmt').textContent = amt ? inr(amt) : '';
+  $('#cmWait').hidden = false;
+  $('#cmOk').hidden = true;
+  $('#cashModal').hidden = false;
+  clearInterval(cashTimer);
+  const check = async () => {
+    try {
+      const {
+        data
+      } = await sb.functions.invoke('cc-cash-status', {
+        body: {
+          cash_id: id
+        }
+      });
+      if (data?.paid === true && data.username && data.password) {
+        clearInterval(cashTimer);
+        $('#cmU').textContent = data.username;
+        $('#cmP').textContent = data.password;
+        $('#cmMail').textContent = data.emailSent ? 'Login details were also emailed to you.' : '';
+        $('#cmWait').hidden = true;
+        $('#cmOk').hidden = false;
+      }
+    } catch {}
+  };
+  check();
+  cashTimer = setInterval(check, 5000);
+}
+$('#cashPay').onclick = async () => {
+  const err = m => {
+    $('#err').textContent = m;
+  };
+  err('');
+  const c = collectForm(err);
+  if (!c) return;
+  $('#cashPay').disabled = true;
+  const {
+    data,
+    error
+  } = await sb.functions.invoke('cc-cash-order', {
+    body: {
+      form: c.f,
+      picks: c.picks
+    }
+  });
+  $('#cashPay').disabled = false;
+  if (error || data?.error || !data?.cash_id) return err(await fnErr(error, data, 'Cash payment is not available right now. Please try online payment or contact us.'));
+  cashOpen(data.cash_id, cashTotal());
+};
+$('#cmClose').onclick = () => {
+  clearInterval(cashTimer);
+  $('#cashModal').hidden = true;
+};
+$('#cmGo').onclick = () => {
+  localStorage.removeItem('ccCash');
+  $('#cashModal').hidden = true;
+  show('vLogin');
+};
+function resumeCash() {
+  try {
+    const c = JSON.parse(localStorage.getItem('ccCash') || 'null');
+    if (c?.id) cashOpen(c.id, c.amt);
+  } catch {}
+}
+
 /* ================================ 2) LOGIN =============================== */
 $('#loginBtn').onclick = async () => {
   if (me) {
+    if (me.role === 'teacher' && TC) {
+      try {
+        await sb.rpc('cc_t_logout', {
+          u: TC.u,
+          p: TC.p
+        });
+      } catch {}
+    }
+    localStorage.removeItem('ccT');
     await sb.auth.signOut();
     location.reload();
   } else show('vLogin');
@@ -257,6 +363,17 @@ $('#lgo').onclick = async () => {
       u,
       p
     };
+    const lt = await sb.rpc('cc_t_login', {
+      u,
+      p
+    });
+    if (lt.data?.token) {
+      TC = {
+        u: '__t',
+        p: lt.data.token
+      };
+      localStorage.setItem('ccT', lt.data.token);
+    }
     me = {
       role: 'teacher',
       username: u,
@@ -285,9 +402,12 @@ async function enter() {
       user
     }
   } = await sb.auth.getUser();
+  if (!user) return show('vLogin');
   const {
-    data: p
+    data: p,
+    error: pe
   } = await sb.from('cc_profiles').select('id,role,username,first_name,last_name,phone,email,grade,board,exam').eq('id', user.id).maybeSingle();
+  if (pe) return show('vLogin');
   if (!p) {
     await sb.auth.signOut();
     show('vReg');
@@ -500,7 +620,8 @@ async function loadStudentData() {
 async function studentView() {
   show('vStudent');
   $('#vStudent').innerHTML = shell('s', me.first_name + ' ' + me.last_name, `Grade ${me.grade}, ${me.board}`,
-    [['home', 'Overview', 'home'], ['subjects', 'My subjects', 'book'], ['calendar', 'Class calendar', 'cal']]);
+    [['home', 'Overview', 'home'], ['subjects', 'My subjects', 'book'], ['calendar', 'Class calendar', 'cal']],
+    'Any query? <button type="button" class="d-link" data-contact>Contact us</button> for phone and email.');
   await loadStudentData();
   sView = 'home';
   renderStudent();
@@ -604,7 +725,7 @@ function dayPanel() {
   }).join('');
   return `<h3 style="margin-bottom:.8rem">${fmtD(tDay)}</h3>${cls || '<div class="d-empty">No class on this date.</div>'}
     <h2 class="sec">Schedule a class on ${fmtD(tDay)}</h2><div class="d-card"><div class="d-form">
-      <div class="fld"><label for="xSub">Subject</label><select id="xSub">${TD.subjects.map(s => `<option value="${s.id}">${esc(s.name)} (Grade ${esc(s.grade || '')} ${esc(s.board || '')})</option>`).join('')}</select></div>
+      <div class="fld full"><label for="xSub">Subject</label><select id="xSub">${TD.subjects.map(s => `<option value="${s.id}">${esc(s.name)} (Grade ${esc(s.grade || '')} ${esc(s.board || '')})</option>`).join('')}</select></div>
       <div class="fld"><label for="xTop">Topic</label><select id="xTop"></select></div>
       <div class="fld"><label for="xMode">Mode</label><select id="xMode"><option value="online">Online</option><option value="offline">In person</option></select></div>
       <div class="fld"><label for="xStart">Start time</label><input type="time" id="xStart"></div>
@@ -652,7 +773,7 @@ async function teacherView(data) {
   tDay = todayStr();
   calSel = tDay;
   calM = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  $('#vTeacher').innerHTML = shell('t', TD.teacher.name, 'Teaches ' + (TD.subjects.map(s => s.name).join(', ') || 'no subject yet'),
+  $('#vTeacher').innerHTML = shell('t', TD.teacher.name, 'Teaches ' + (TD.subjects.map(s => `${s.name} (${s.grade} ${s.board})`).join(', ') || 'no subject yet'),
     [['cal', 'Calendar', 'cal'], ['students', 'Students', 'users']], 'Whatever you save here is shown to the students automatically.');
   renderTeacher();
 }
@@ -766,13 +887,45 @@ $('#vTeacher').addEventListener('click', async e => {
   });
 });
 
+/* ---- Contact button: neeche footer tak scroll ---- */
+document.addEventListener('click', e => {
+  if (e.target.closest('#contactBtn, [data-contact]')) $('#contact').scrollIntoView({
+    behavior: 'smooth'
+  });
+});
+
 /* ================================= START ================================= */
 (async () => {
   updateBoardOptions();
+  const tk = localStorage.getItem('ccT');
+  if (tk) {
+    const r = await sb.rpc('cc_t_data', {
+      u: '__t',
+      p: tk
+    });
+    if (r.data && !r.data.error) {
+      TC = {
+        u: '__t',
+        p: tk
+      };
+      me = {
+        role: 'teacher',
+        username: '',
+        first_name: r.data.teacher.name
+      };
+      $('#loginBtn').textContent = 'Logout';
+      return teacherView(r.data);
+    }
+    if (!r.error) localStorage.removeItem('ccT');
+  }
   const {
     data: {
       session
     }
   } = await sb.auth.getSession();
-  session ? enter() : show('vReg');
+  if (session) enter();
+  else {
+    show('vReg');
+    resumeCash();
+  }
 })();

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Series | Peak Potentia</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="crash.css">
+  <link rel="stylesheet" href="dash.css">
+  <link rel="stylesheet" href="test.css">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="in">
+      <a class="brand" href="test.html"><img src="logo.jpeg" alt="Peak Potentia"><span>Test Series</span></a>
+      <div class="nav-act">
+        <button class="btn sm soft" id="contactBtn" type="button">Contact</button>
+        <button class="btn sm" id="loginBtn" type="button">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== 1) REGISTRATION ===== -->
+    <section id="vReg">
+      <div class="hero">
+        <h1>Board exam test series</h1>
+        <p>Choose your subjects, pay once, and get your login. Every subject has 5 tests, checked by our teachers with marks and feedback.</p>
+        <p class="hero-help">Have a question? Call or email us. <button type="button" class="hero-link" data-contact>Contact us</button></p>
+      </div>
+      <div class="card">
+        <h2>1. Student details</h2>
+        <div class="grid">
+          <div class="fld"><label for="first_name">First name</label><input id="first_name" autocomplete="given-name"></div>
+          <div class="fld"><label for="last_name">Last name</label><input id="last_name" autocomplete="family-name"></div>
+          <div class="fld"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="fld"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="fld"><label for="grade">Grade</label>
+            <select id="grade"><option value="">Select</option><option>10</option><option>12</option></select></div>
+          <div class="fld"><label for="board">Board</label>
+            <select id="board"><option value="">Select</option></select></div>
+          <div class="fld"><label for="exam">Exam</label>
+            <select id="exam"><option value="">Select</option><option>10th boards</option><option>12th boards</option></select></div>
+          <div class="fld"><label for="mode">Mode</label>
+            <select id="mode"><option value="">Select</option><option value="online">Online</option><option value="offline">Offline (in person)</option></select></div>
+        </div>
+
+        <h2>2. Choose subjects</h2>
+        <p class="mute">Each subject includes 5 tests and costs ₹15,000.</p>
+        <div id="subjChips" class="chips">Select grade and board to see subjects.</div>
+
+        <div class="sum" id="sum" hidden>
+          <h2>Your plan</h2>
+          <div id="sumLines"></div>
+          <div class="total"><span>Total</span><b id="sumTotal">₹0</b></div>
+          <p class="err" id="err" role="alert"></p>
+          <p class="mute paym">Choose how you want to pay</p>
+          <button class="btn full" id="pay" type="button">Pay with Razorpay</button>
+          <button class="btn full soft" id="cashPay" type="button">Pay by cash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2) LOGIN ===== -->
+    <section id="vLogin" hidden>
+      <div class="card narrow">
+        <h2>Student / teacher login</h2>
+        <div class="fld"><label for="lu">Username</label><input id="lu" autocomplete="username"></div>
+        <div class="fld"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn full" id="lgo" type="button">Log in</button>
+      </div>
+    </section>
+
+    <!-- ===== 3) PAYMENT DONE ===== -->
+    <section id="vDone" hidden>
+      <div class="card narrow">
+        <h2>Payment successful</h2>
+        <p>Save these login details.</p>
+        <div class="cred">Username: <b id="du"></b><br>Password: <b id="dp"></b></div>
+        <p class="mute" id="dmail"></p>
+        <button class="btn full" id="doneLogin" type="button">Go to login</button>
+      </div>
+    </section>
+
+    <section id="vStudent" hidden></section>
+    <section id="vTeacher" hidden></section>
+  </main>
+
+  <!-- ===== CASH PAYMENT MODAL ===== -->
+  <div class="modal" id="cashModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmT">
+    <div class="modal-box">
+      <h2 id="cmT">Cash payment request received</h2>
+      <div id="cmWait">
+        <p>Please pay <b id="cmAmt"></b> in cash at the Peak Potentia centre.</p>
+        <p>Once your payment is confirmed, your username and password will appear in this window, and you can use them to open your dashboard.</p>
+        <p class="mute"><span class="spin" aria-hidden="true"></span> Waiting for payment confirmation. You can keep this window open.</p>
+      </div>
+      <div id="cmOk" hidden>
+        <p><b>Payment confirmed.</b> Save these login details.</p>
+        <div class="cred">Username: <b id="cmU"></b><br>Password: <b id="cmP"></b></div>
+        <p class="mute" id="cmMail"></p>
+        <button class="btn full" id="cmGo" type="button">Go to login</button>
+      </div>
+      <button class="btn full soft" id="cmClose" type="button" style="margin-top:.8rem">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== TEST VIEW (question paper + upload + result) ===== -->
+  <div class="modal tv" id="tview" hidden role="dialog" aria-modal="true">
+    <div class="tv-box">
+      <button type="button" class="tv-x" id="tvClose" aria-label="Close">&times;</button>
+      <div id="tvBody"></div>
+    </div>
+  </div>
+
+  <footer class="foot" id="contact">
+    <div class="foot-in">
+      <div>
+        <h2>Need help? Contact us</h2>
+        <p>For any query about the test series, payment or your login, please reach out to us.</p>
+      </div>
+      <div class="foot-links">
+        <a href="tel:+919818184460"><span>Phone</span><b>+91 98181 84460</b></a>
+        <a href="mailto:info@peakpotentia.com"><span>Email</span><b>info@peakpotentia.com</b></a>
+      </div>
+    </div>
+    <p class="foot-copy">© Peak Potentia</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="test.js"></script>
+</body>
+
+</html>

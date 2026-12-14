@@ -36,8 +36,7 @@ const RAIL = [['home', '🏠', 'Home'], ['classes', '📅', 'Classes'], ['worksh
 $('#out').onclick = async () => { await sb.auth.signOut(); location.href = 'login.html' };
 async function load() {
   T.sessions = must(await sb.from('sessions').select('*').order('session_date', { ascending: false })).filter(inScope);
-  T.pending = must(await sb.from('submissions').select('id, worksheets(sessions(course,board,grade,subject))').eq('status', 'submitted')).filter(r => inScope(r.worksheets.sessions)).length;
-}
+T.pending = must(await sb.from('submissions').select('id, worksheets(course,board,grade,subject)').eq('status', 'submitted')).filter(r => inScope(r.worksheets)).length;}
 async function draw() { await load(); render() }
 function render() {
   $$('#rail button').forEach(b => b.classList.toggle('on', b.dataset.v === T.view));
@@ -72,8 +71,7 @@ const VIEWS = {
   async home() {
     const n = Date.now(), l = mine(), up = l.filter(s => s.session_date && new Date(s.session_date) >= n - 36e5).sort((a, b) => new Date(a.session_date) - new Date(b.session_date)).slice(0, 5);
     const week = l.filter(s => s.session_date && new Date(s.session_date) >= n && new Date(s.session_date) < n + 7 * 864e5).length;
-    const sub = must(await sb.from('submissions').select('*, profiles(name), worksheets(title,sessions(course,board,grade,subject))').eq('status', 'submitted').order('submitted_at').limit(20)).filter(r => inScope(r.worksheets.sessions)).slice(0, 5);
-    const stu = must(await sb.from('profiles').select('id,enrollments(course,board,grade,subjects)').eq('role', 'student').eq('payment_status', 'paid')).filter(stuScope).length;
+const sub = must(await sb.from('submissions').select('*, profiles(name), worksheets(title,module,course,board,grade,subject)').eq('status', 'submitted').order('submitted_at').limit(20)).filter(r => inScope(r.worksheets)).slice(0, 5);    const stu = must(await sb.from('profiles').select('id,enrollments(course,board,grade,subjects)').eq('role', 'student').eq('payment_status', 'paid')).filter(stuScope).length;
     $('#main').innerHTML = `<h2>Welcome, ${esc(T.p.name)}</h2><div class="stats">${[[T.asg.length, 'Class groups'], [week, 'Classes this week'], [T.pending, 'Work to check'], [stu, 'Students']].map(x => `<div class="card"><b>${x[0]}</b><span class="mute">${x[1]}</span></div>`).join('')}</div>
     <div class="grid2"><section class="card"><h3>Upcoming classes</h3>${up.map(s => `<div class="item"><div class="date"><b>${new Date(s.session_date).getDate()}</b>${new Date(s.session_date).toLocaleDateString('en-GB', { month: 'short' })}</div><div><b>${esc(s.subject)}</b><p>${esc(s.title)}</p><small>${fD(s.session_date)}, ${fT(s.session_date)}</small></div>${s.class_link ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(url(s.class_link))}">Start class</a>` : ''}</div>`).join('') || '<p class="empty">No upcoming classes. Add one in Classes.</p>'}</section>
     <section class="card"><h3>Waiting for your check</h3>${sub.map(r => `<div class="item"><div><b>${esc(r.profiles.name)}</b><p>${esc(r.worksheets.title)}</p><small>${fdt(r.submitted_at)}</small></div><button class="btn sm" data-go="check">Review</button></div>`).join('') || '<p class="empty">All caught up.</p>'}</section></div>
@@ -99,22 +97,34 @@ const VIEWS = {
   },
   async check() {
     const st = A.f || 'submitted';
-    let q = sb.from('submissions').select('*, profiles(name,username), worksheets(title,kind,sessions(course,board,grade,subject,title))').order('submitted_at', { ascending: false }).limit(100);
-    if (st !== 'all') q = q.eq('status', st); const rows = must(await q).filter(r => inScope(r.worksheets.sessions));
-    $('#main').innerHTML = `<section class="card"><div class="pad"><h3>Student submissions</h3><select id="cf" style="width:auto"><option value="submitted">To check</option><option value="checked">Checked</option><option value="all">All</option></select></div><div class="scroll"><table><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th></th></tr>${rows.map(r => `<tr><td><b>${esc(r.profiles.name)}</b><br><small>${esc(r.profiles.username)}</small></td><td>${esc(r.worksheets.title)}<br><small>${COURSES[r.worksheets.sessions.course].name} · ${esc(r.worksheets.sessions.subject)}</small></td><td>${fdt(r.submitted_at)}</td><td><span class="tag ${r.status === 'checked' ? 'g' : 'o'}">${r.status === 'checked' ? 'Checked' : 'To check'}</span></td><td><button class="btn sm" data-rv="${r.id}">${r.status === 'checked' ? 'Edit' : 'Review'}</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nothing here.</td></tr>'}</table></div></section>`;
+    let q = sb.from('submissions').select('*, profiles(name,username), worksheets(title,kind,module,course,board,grade,subject)').order('submitted_at', { ascending: false }).limit(100);
+if (st !== 'all') q = q.eq('status', st); const rows = must(await q).filter(r => inScope(r.worksheets));
+    $('#main').innerHTML = `<section class="card"><div class="pad"><h3>Student submissions</h3><select id="cf" style="width:auto"><option value="submitted">To check</option><option value="checked">Checked</option><option value="all">All</option></select></div><div class="scroll"><table><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th></th></tr>${rows.map(r => `<tr><td><b>${esc(r.profiles.name)}</b><br><small>${esc(r.profiles.username)}</small></td><td>${esc(r.worksheets.title)}<br><small>${esc(r.worksheets.module || '')} · ${COURSES[r.worksheets.course].name} · ${esc(r.worksheets.subject)}</small></td><td>${fdt(r.submitted_at)}</td><td><span class="tag ${r.status === 'checked' ? 'g' : 'o'}">${r.status === 'checked' ? 'Checked' : 'To check'}</span></td><td><button class="btn sm" data-rv="${r.id}">${r.status === 'checked' ? 'Edit' : 'Review'}</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nothing here.</td></tr>'}</table></div></section>`;
     $('#cf').value = st; $('#cf').onchange = () => { A.f = $('#cf').value; draw() };
     $$('[data-rv]').forEach(b => b.onclick = () => review(rows.find(r => r.id === b.dataset.rv)));
-  },  async worksheets() {
-    const [s, w, u] = [must(await sb.from('sessions').select('id,course,board,grade,subject,title,session_date').order('session_date', { ascending: false }).limit(80)).filter(inScope), must(await sb.from('worksheets').select('*, sessions(course,board,grade,subject,title)').order('created_at', { ascending: false })).filter(x => inScope(x.sessions)), must(await sb.from('submissions').select('worksheet_id,status'))];
-    $('#main').innerHTML = `<form class="card" id="wf"><h3>Upload worksheet / homework</h3><div class="formgrid"><div><label for="ws">Session</label><select id="ws">${opts(s.map(x => [x.id, `${COURSES[x.course].name} · ${x.subject} · ${x.title}`]))}</select></div><div><label for="wk">Type</label><select id="wk"><option value="worksheet">Worksheet</option><option value="homework">Homework</option></select></div>${f('wt', 'Title', 'text', 'required')}${f('wd', 'Due date', 'date')}<div><label for="wfile">PDF file</label><input id="wfile" type="file" accept="application/pdf" required></div></div><p class="mute" style="font-size:12px;margin-top:8px">Students can only view this file inside the portal. There is no download button for them.</p><button class="btn" style="margin-top:12px">Upload</button></form>
-    <section class="card" style="margin-top:16px"><h3>Uploaded worksheets</h3><div class="scroll"><table><tr><th>Title</th><th>Session</th><th>Due</th><th>Submitted</th><th></th></tr>${w.map(x => { const mine = u.filter(y => y.worksheet_id === x.id); return `<tr><td><b>${esc(x.title)}</b> <span class="tag">${x.kind}</span></td><td>${COURSES[x.sessions.course].name}<br><small>${esc(x.sessions.subject)} · ${esc(x.sessions.title)}</small></td><td>${x.due_date || '-'}</td><td>${mine.length} (${mine.filter(y => y.status === 'checked').length} checked)</td><td><button class="btn soft sm" data-vf="${x.id}">View</button> <button class="lnk" data-dl="${x.id}">Delete</button></td></tr>` }).join('') || '<tr><td colspan="5" class="empty">No worksheets yet.</td></tr>'}</table></div></section>`;
-    $('#wf').onsubmit = async e => { e.preventDefault(); const fl = $('#wfile').files[0]; if (!fl) return toast('Choose a PDF.'); if (fl.size > 15e6) return toast('File too large (max 15 MB).'); if (!$('#ws').value) return toast('Create a session first.');
-      try { const path = `worksheets/${$('#ws').value}/${Date.now()}-${safe(fl.name)}`; await up(path, fl);
-        const r = await sb.from('worksheets').insert({ session_id: $('#ws').value, kind: $('#wk').value, title: val('wt'), due_date: val('wd'), file_path: path });
-        if (r.error) { await sb.storage.from('files').remove([path]); throw r.error } toast('Uploaded'); draw() } catch (x) { toast(x.message) } };
-    $$('[data-vf]').forEach(b => b.onclick = () => { const x = w.find(y => y.id === b.dataset.vf); viewFile(x.file_path, { title: x.title, download: true }) });
-    $$('[data-dl]').forEach(b => b.onclick = async () => { if (!confirm('Delete this worksheet and all its submissions?')) return; const x = w.find(y => y.id === b.dataset.dl); await sb.storage.from('files').remove([x.file_path]); save(sb.from('worksheets').delete().eq('id', x.id), 'Deleted') });
-  },  async notices() {
+  }, 
+   async worksheets() {
+  const [w, u] = [
+    must(await sb.from('worksheets').select('*').order('module').order('created_at', { ascending: false })).filter(inScope),
+    must(await sb.from('submissions').select('worksheet_id,status'))
+  ];
+  const mods = [...new Set(w.map(x => x.module).filter(Boolean))];
+  $('#main').innerHTML = `<form class="card" id="wf"><h3>Upload worksheet / homework</h3><div class="formgrid">
+    <div><label for="ws">Class</label><select id="ws">${opts(T.asg.map((a, i) => [String(i), label(a)]), T.f === null ? '0' : String(T.f))}</select></div>
+${f('wmod', 'Module name', 'text', 'required list="modl" placeholder="e.g. Module 1: Demand & Supply"')}    <datalist id="modl">${mods.map(m => `<option value="${esc(m)}">`).join('')}</datalist>
+    <div><label for="wk">Type</label><select id="wk"><option value="worksheet">Worksheet</option><option value="homework">Homework</option></select></div>
+    ${f('wt', 'Title', 'text', 'required')}${f('wd', 'Due date', 'date')}
+    <div><label for="wfile">PDF file</label><input id="wfile" type="file" accept="application/pdf" required></div></div>
+    <p class="mute" style="font-size:12px;margin-top:8px">Students can only view this file inside the portal. There is no download button for them.</p><button class="btn" style="margin-top:12px">Upload</button></form>
+  <section class="card" style="margin-top:16px"><h3>Uploaded worksheets</h3><div class="scroll"><table><tr><th>Module</th><th>Title</th><th>Class</th><th>Due</th><th>Submitted</th><th></th></tr>${w.map(x => { const mine = u.filter(y => y.worksheet_id === x.id); return `<tr><td><b>${esc(x.module || '-')}</b></td><td>${esc(x.title)} <span class="tag">${x.kind}</span></td><td>${COURSES[x.course].name}<br><small>${esc(x.subject)} · ${esc([x.board, x.grade].filter(Boolean).join(' '))}</small></td><td>${x.due_date || '-'}</td><td>${mine.length} (${mine.filter(y => y.status === 'checked').length} checked)</td><td><button class="btn soft sm" data-vf="${x.id}">View</button> <button class="lnk" data-dl="${x.id}">Delete</button></td></tr>` }).join('') || '<tr><td colspan="6" class="empty">No worksheets yet.</td></tr>'}</table></div></section>`;
+  $('#wf').onsubmit = async e => { e.preventDefault(); const fl = $('#wfile').files[0], a = T.asg[+$('#ws').value];
+    if (!fl) return toast('Choose a PDF.'); if (fl.size > 15e6) return toast('File too large (max 15 MB).');
+    try { const path = `worksheets/${a.course}/${Date.now()}-${safe(fl.name)}`; await up(path, fl);
+const r = await sb.from('worksheets').insert({ course: a.course, board: a.board, grade: a.grade, subject: a.subject, module: val('wmod'), kind: $('#wk').value, title: val('wt'), due_date: val('wd'), file_path: path });      if (r.error) { await sb.storage.from('files').remove([path]); throw r.error } toast('Uploaded'); draw() } catch (x) { toast(x.message) } };
+  $$('[data-vf]').forEach(b => b.onclick = () => { const x = w.find(y => y.id === b.dataset.vf); viewFile(x.file_path, { title: x.title, download: true }) });
+  $$('[data-dl]').forEach(b => b.onclick = async () => { if (!confirm('Delete this worksheet and all its submissions?')) return; const x = w.find(y => y.id === b.dataset.dl); await sb.storage.from('files').remove([x.file_path]); save(sb.from('worksheets').delete().eq('id', x.id), 'Deleted') });
+},
+   async notices() {
     const n = must(await sb.from('notices').select('*').order('created_at', { ascending: false }).limit(30)).filter(x => !T.viewAs || !x.course || T.asg.some(a => a.course === x.course));
     $('#main').innerHTML = `<div class="grid2"><form class="card" id="nf"><h3>Post a notice</h3><label for="nc">Show to</label><select id="nc">${myCourseOpts()}</select>${f('nt', 'Title', 'text', 'required')}<label for="nb">Message</label><textarea id="nb" rows="4"></textarea><button class="btn" style="margin-top:12px">Post notice</button></form>
     <section class="card"><h3>Recent notices</h3>${n.map(x => `<div class="item"><div><b>${esc(x.title)}</b><p>${esc(x.body || '')}</p><small>${x.course ? COURSES[x.course].name : 'All courses'} · ${fdt(x.created_at)}</small></div><button class="lnk" data-del="${x.id}">Delete</button></div>`).join('') || '<p class="empty">None yet.</p>'}</section></div>`;
